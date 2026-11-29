@@ -56,7 +56,7 @@ in
           "just-perfection-desktop@just-perfection"
           # "native-window-placement@gnome-shell-extensions.gcampax.github.com" # is glitchy sometimes
           "status-icons@gnome-shell-extensions.gcampax.github.com"
-          "tailscale@joaophi.github.com"
+          "tailscale-gnome-qs@tailscale-qs.github.io"
           "Vitals@CoreCoding.com"
           "wifiqrcode@glerro.pm.me"
           "windowgestures@extension.amarullz.com"

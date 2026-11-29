@@ -25,7 +25,11 @@ in
       locale.hardwareClockInLocalTime = true;
     };
 
-    services.tailscale.enable = true;
+    services.tailscale = {
+      enable = true;
+      # lets my user toggle tailscale (e.g. from the gnome quick settings) without sudo
+      extraSetFlags = [ "--operator=jonathan" ];
+    };
 
     home-manager = {
       # DON'T set useGlobalPackages! It's not necessary in newer

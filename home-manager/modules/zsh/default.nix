@@ -75,8 +75,7 @@ in
 
           function fu () {
             cd ~/nixos || return 1
-            nix flake update || return 1
-            ${pkgs.nixos-rebuild}/bin/nixos-rebuild --sudo switch --flake .
+            nix flake update
           }
 
           function fub () {

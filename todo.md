@@ -3,4 +3,3 @@
 
 - zsh aliases / look at zsh / maybe move em to bash
 - fix home.packages in home-manager/profiles/common and desktop
-- what is vial in configuration.nix

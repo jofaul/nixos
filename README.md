@@ -17,7 +17,7 @@ Hosts: `canephora`, `gesha`, `pacamara`. The examples use `gesha` and `pacamara`
 - `update`: jumps to `~/nixos`, runs `git pull`, then rebuilds and switches the current machine. Aborts if `git pull` fails (e.g. uncommitted changes or conflicts).
 - `frb .`: rebuilds and switches the current machine from the flake in the current directory. The hostname picks the configuration.
 - `frb .#gesha`: same, but with an explicit host configuration.
-- `fu`: jumps to `~/nixos`, runs `nix flake update`, then rebuilds and switches the current machine.
+- `fu`: jumps to `~/nixos` and runs `nix flake update` (no rebuild).
 - `fub`: jumps to `~/nixos`, runs `git pull` (aborts if it fails), `nix flake update`, then rebuilds and switches.
 
 ### Building and testing without switching

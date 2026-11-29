@@ -28,6 +28,7 @@ in
       useRoutingFeatures = "server";
       extraSetFlags = [
         "--advertise-exit-node"
+        "--operator=jonathan"
       ];
     };
 
