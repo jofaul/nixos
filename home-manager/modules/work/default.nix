@@ -3,18 +3,20 @@
   config,
   lib,
   pkgs,
+  system-config,
   ...
 }:
 let
   cfg = config.jofaul.work;
 in
 {
-  imports = [
-    betternix.homeModules.default
-  ];
+  imports = [ betternix.homeModules.default ];
 
   options.jofaul.work = {
-    enable = lib.mkEnableOption "enable work stuff";
+    enable = lib.mkEnableOption "enable work stuff" // {
+      # follow the machine-level jofaul.work.enable, but only for my user (not root)
+      default = system-config.jofaul.work.enable && config.home.username == "jonathan";
+    };
   };
 
   config = lib.mkIf cfg.enable {
