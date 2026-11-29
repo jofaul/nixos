@@ -21,7 +21,6 @@ in
     jofaul = {
       common.enable = true;
       fonts.enable = true;
-      locale.hardwareClockInLocalTime = true;
     };
 
     services.tailscale = {
