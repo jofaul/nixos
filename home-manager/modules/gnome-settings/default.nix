@@ -120,6 +120,7 @@ in
             "us"
           ])
         ];
+        xkb-options = [ "caps:none" ];
       };
 
       "org/gnome/desktop/peripherals/mouse" = {
