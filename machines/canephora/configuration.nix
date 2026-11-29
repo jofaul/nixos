@@ -65,8 +65,6 @@
   systemd.services.NetworkManager-wait-online.enable = pkgs.lib.mkForce false;
   systemd.services.systemd-networkd-wait-online.enable = pkgs.lib.mkForce false;
 
-  # Install firefox.
-  programs.firefox.enable = true;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;

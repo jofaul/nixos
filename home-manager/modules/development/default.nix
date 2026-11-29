@@ -18,7 +18,7 @@ in
   config = lib.mkMerge [
     (lib.mkIf cfg.android {
       home.sessionVariables = {
-        ANDROID_HOME = "~/.android/sdk"; # because fuck whoever decided to name that folder "Android" instead of ".android"
+        ANDROID_HOME = "${config.home.homeDirectory}/.android/sdk"; # because fuck whoever decided to name that folder "Android" instead of ".android"
       };
 
       home.packages = with pkgs; [

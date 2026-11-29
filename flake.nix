@@ -122,7 +122,20 @@
               ./home-manager/profiles/common.nix
               ./home-manager/profiles/desktop.nix
             ]
-            ++ (builtins.attrValues self.homeManagerModules);
+            ++ (builtins.attrValues self.homeModules);
+          };
+        root =
+          {
+            pkgs,
+            lib,
+            username,
+            ...
+          }:
+          {
+            imports = [
+              ./home-manager/profiles/common.nix
+            ]
+            ++ (builtins.attrValues self.homeModules);
           };
         server =
           {
@@ -136,11 +149,11 @@
               ./home-manager/profiles/common.nix
               ./home-manager/profiles/server.nix
             ]
-            ++ (builtins.attrValues self.homeManagerModules);
+            ++ (builtins.attrValues self.homeModules);
           };
       };
 
-      homeManagerModules = builtins.listToAttrs (
+      homeModules = builtins.listToAttrs (
         map (name: {
           inherit name;
           value = import (./home-manager/modules + "/${name}");

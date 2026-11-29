@@ -1,8 +1,6 @@
 {
   config,
   lib,
-  pkgs,
-  nixpkgs-stable,
   ...
 }:
 let
@@ -15,11 +13,12 @@ in
 
   config = lib.mkIf cfg.enable {
     virtualisation.oci-containers = {
-      
+
       backend = "docker";
 
       containers.homeassistant = {
         image = "ghcr.io/home-assistant/home-assistant:stable";
+        pull = "always";
         volumes = [
           "home-assistant:/config"
           "/etc/localtime:/etc/localtime:ro"
@@ -34,8 +33,11 @@ in
         dependsOn = [ "homeassistant" ];
 
         image = "ghcr.io/home-assistant-libs/python-matter-server:stable";
+        pull = "always";
         volumes = [
           "matter-server-data:/data"
+          # needed for commissioning devices over bluetooth
+          "/run/dbus:/run/dbus:ro"
         ];
         extraOptions = [
           "--network=host"
@@ -48,5 +50,7 @@ in
     };
 
     networking.firewall.allowedTCPPorts = [ 8123 ];
+    # mDNS, used for device discovery
+    networking.firewall.allowedUDPPorts = [ 5353 ];
   };
 }

@@ -22,6 +22,7 @@
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.systemd-boot.configurationLimit = 10;
 
   boot.initrd.luks.devices."luks-17c91799-3e69-41aa-acb9-5b1bd693938e".device = "/dev/disk/by-uuid/17c91799-3e69-41aa-acb9-5b1bd693938e";
   
@@ -92,8 +93,6 @@
     ];
   };
 
-  # Install firefox.
-  programs.firefox.enable = true;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;

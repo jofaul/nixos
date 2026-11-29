@@ -26,7 +26,7 @@ in
     services.tailscale = {
       enable = true;
       useRoutingFeatures = "server";
-      extraUpFlags = [
+      extraSetFlags = [
         "--advertise-exit-node"
       ];
     };
@@ -46,7 +46,7 @@ in
       }
       // flake-self.inputs;
       users.jonathan = flake-self.homeConfigurations.server;
-      users.root = flake-self.homeConfigurations.server;
+      users.root = flake-self.homeConfigurations.root;
     };
   };
 }

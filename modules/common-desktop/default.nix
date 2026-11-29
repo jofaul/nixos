@@ -42,7 +42,7 @@ in
       }
       // flake-self.inputs;
       users.jonathan = flake-self.homeConfigurations.desktop;
-      users.root = flake-self.homeConfigurations.server;
+      users.root = flake-self.homeConfigurations.root;
     };
   };
 }

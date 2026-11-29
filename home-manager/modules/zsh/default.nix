@@ -23,39 +23,35 @@ in
       enableCompletion = true;
       dotDir = "${config.xdg.configHome}/zsh";
 
-      sessionVariables = {
-        ZDOTDIR = "${config.xdg.configHome}/zsh";
-      };
-
       initContent =
         let
           repo-script = pkgs.writeShellScript "repo-script" ''
             set -euo pipefail
-            if [ -z $1 ]; then
+            if [ -z "''${1:-}" ]; then
               >&2 echo "error"
               echo .
               exit 1
             fi
-            if [ $1 == "clone" ]; then
-              if [ -z $2 ]; then
+            if [ "$1" == "clone" ]; then
+              if [ -z "''${2:-}" ]; then
                 >&2 echo "Please specify a repository"
                 echo .
                 exit 1
               fi
-              REPO_FULL_NAME=$2
-              REPO_OWNER_PATH=~/repos/$(dirname $REPO_FULL_NAME)
-              REPO_FULL_PATH=~/repos/$2
-              mkdir -p $REPO_OWNER_PATH
-              if [ -e $REPO_FULL_PATH ]; then
+              REPO_FULL_NAME="$2"
+              REPO_OWNER_PATH=~/repos/"$(dirname "$REPO_FULL_NAME")"
+              REPO_FULL_PATH=~/repos/"$2"
+              mkdir -p "$REPO_OWNER_PATH"
+              if [ -e "$REPO_FULL_PATH" ]; then
                 >&2 echo "Path already taken, still cd'ing there..."
-                echo $REPO_FULL_PATH
+                echo "$REPO_FULL_PATH"
                 exit 1
               fi
-              git clone git@github.com:$REPO_FULL_NAME.git $REPO_FULL_PATH
-              echo $REPO_FULL_PATH
+              git clone "git@github.com:$REPO_FULL_NAME.git" "$REPO_FULL_PATH"
+              echo "$REPO_FULL_PATH"
               exit 0
             fi
-            >&2 echo "Unknown command: " $1
+            >&2 echo "Unknown command: " "$1"
             echo .
             exit 1
           '';
@@ -65,13 +61,55 @@ in
           bindkey "^[[1;5D" backward-word
 
           function repo () {
-            cd $(${repo-script} $@)
+            cd "$(${repo-script} "$@")"
+          }
+
+          function update () {
+            cd ~/nixos || return 1
+            if ! git pull; then
+              >&2 echo "git pull failed, aborting update"
+              return 1
+            fi
+            ${pkgs.nixos-rebuild}/bin/nixos-rebuild --sudo switch --flake .
+          }
+
+          function fu () {
+            cd ~/nixos || return 1
+            nix flake update || return 1
+            ${pkgs.nixos-rebuild}/bin/nixos-rebuild --sudo switch --flake .
+          }
+
+          function fub () {
+            cd ~/nixos || return 1
+            if ! git pull; then
+              >&2 echo "git pull failed, aborting update"
+              return 1
+            fi
+            nix flake update || return 1
+            ${pkgs.nixos-rebuild}/bin/nixos-rebuild --sudo switch --flake .
+          }
+
+          function deploy () {
+            if [ -z "''${1:-}" ]; then
+              >&2 echo "usage: deploy <host>"
+              return 1
+            fi
+            ${pkgs.nixos-rebuild}/bin/nixos-rebuild --sudo switch --flake "$HOME/nixos#$1" --target-host "jonathan@$1"
+          }
+
+          function deploy-remote () {
+            if [ -z "''${1:-}" ]; then
+              >&2 echo "usage: deploy-remote <host>"
+              return 1
+            fi
+            ${pkgs.nixos-rebuild}/bin/nixos-rebuild --sudo switch --flake "$HOME/nixos#$1" --target-host "jonathan@$1" --build-host "jonathan@$1"
           }
         '';
 
       history = {
         expireDuplicatesFirst = true;
         ignoreSpace = false;
+        size = 20000;
         save = 15000;
         share = true;
       };
