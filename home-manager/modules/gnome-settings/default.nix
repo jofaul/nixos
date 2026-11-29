@@ -19,6 +19,7 @@ in
       gnomeExtensions.burn-my-windows
       # gnomeExtensions.gesture-improvements # not yet compatible with gnome 45
       gnomeExtensions.gsconnect
+      gnomeExtensions.hibernate-power-menu
       gnomeExtensions.just-perfection
       gnomeExtensions.tailscale-qs
       gnomeExtensions.vitals
@@ -53,6 +54,7 @@ in
           "burn-my-windows@schneegans.github.com"
           "drive-menu@gnome-shell-extensions.gcampax.github.com"
           "gsconnect@andyholmes.github.io"
+          "hibernate-power-menu@arnakazim"
           "just-perfection-desktop@just-perfection"
           # "native-window-placement@gnome-shell-extensions.gcampax.github.com" # is glitchy sometimes
           "status-icons@gnome-shell-extensions.gcampax.github.com"
@@ -176,6 +178,10 @@ in
         world-clock = false;
         workspace-switcher-size = 10;
         animation = 5;
+      };
+
+      "org/gnome/shell/extensions/hibernate-power-menu" = {
+        show-hybrid-sleep = false;
       };
 
       "org/gnome/shell/extensions/burn-my-windows" = {
