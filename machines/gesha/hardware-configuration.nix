@@ -30,6 +30,17 @@
     [ { device = "/dev/mapper/luks-17c91799-3e69-41aa-acb9-5b1bd693938e"; }
     ];
 
+  # unlocked after boot with a keyfile from the encrypted root
+  environment.etc.crypttab.text = ''
+    hdd UUID=41a5faf1-67a2-4f15-98de-3c638b34aa7f /etc/secrets/hdd.key nofail
+  '';
+
+  fileSystems."/mnt/hdd" = {
+    device = "/dev/mapper/hdd";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
+
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }
