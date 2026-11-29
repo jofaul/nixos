@@ -23,7 +23,7 @@ in
       ];
       shell = lib.mkIf config.programs.zsh.enable pkgs.zsh;
       openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEbfCJB2FMujpl1+s+M7GG2HuvTk6s9vrgR8rFMwTZoC jonathan@DESKTOP-48R4TIG"
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII/eaaynAJJZkXMPp16Cei1X66zOIxy0TEsMNQ19BlmO jonathan@gesha"
       ];
     };
 
