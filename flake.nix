@@ -34,12 +34,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Pure Nix flake utility functions
-    # https://github.com/numtide/flake-utils
-    flake-utils = {
-      url = "github:numtide/flake-utils";
-    };
-
     ### Packages outside of nixpkgs
 
     zen-browser = {

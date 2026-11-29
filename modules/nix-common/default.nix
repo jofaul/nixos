@@ -64,7 +64,6 @@ in
 
         trusted-users = [
           "root"
-          "@wheel"
         ];
 
         # Users allowed to run nix
