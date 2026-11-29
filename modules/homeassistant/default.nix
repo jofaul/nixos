@@ -49,6 +49,13 @@ in
       };
     };
 
+    # with pull = "always", starting fails until DNS is up, which can be after network-online.target
+    systemd.services =
+      lib.genAttrs [ "docker-homeassistant" "docker-matter-server" ] (_: {
+        startLimitIntervalSec = 0;
+        serviceConfig.RestartSec = "10s";
+      });
+
     networking.firewall.allowedTCPPorts = [ 8123 ];
     # mDNS, used for device discovery
     networking.firewall.allowedUDPPorts = [ 5353 ];
