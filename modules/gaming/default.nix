@@ -24,6 +24,7 @@ in
     ];
 
     programs.steam.enable = true;
+    virtualisation.waydroid.enable = true;
     environment.systemPackages = with pkgs; [
       (lutris.override {
         extraPkgs = pkgs: [
@@ -33,6 +34,8 @@ in
           # List library dependencies here
         ];
       })
+      wineWow64Packages.stable
+      winetricks
     ];
   };
 }

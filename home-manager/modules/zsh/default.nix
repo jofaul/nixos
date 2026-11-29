@@ -103,6 +103,29 @@ in
             fi
             ${pkgs.nixos-rebuild}/bin/nixos-rebuild --sudo switch --flake "$HOME/nixos#$1" --target-host "jonathan@$1" --build-host "jonathan@$1"
           }
+
+          # runs the game in its own prefix under ~/Games/wine/<folder name>
+          function wi () {
+            if [ ! -f "''${1:-}" ]; then
+              >&2 echo "usage: wi <game.exe> [args...]"
+              return 1
+            fi
+            local exe dir prefix rel
+            exe="$(realpath "$1")"
+            dir="$(dirname "$exe")"
+            shift
+            if [[ "$exe" == "$HOME/Games/wine/"*/* ]]; then
+              # exe was installed into an existing prefix, so keep using that one
+              rel="''${exe#$HOME/Games/wine/}"
+              prefix="$HOME/Games/wine/''${rel%%/*}"
+            else
+              prefix="$HOME/Games/wine/$(basename "$dir")"
+            fi
+            mkdir -p "$HOME/Games/wine"
+            >&2 echo "WINEPREFIX=$prefix"
+            # old games often expect to be started from their own directory
+            (cd "$dir" && WINEPREFIX="$prefix" wine "$exe" "$@")
+          }
         '';
 
       history = {

@@ -39,6 +39,12 @@ What these do under the hood:
 - `nix flake update home-manager`: updates only one input.
 - `nix fmt`: formats all Nix files with nixfmt.
 
+### Gaming (gesha)
+- `wi path/to/game.exe [args]`: runs the `.exe` with Wine in its own prefix `~/Games/wine/<name of the exe's folder>`, starting from the exe's directory. If the exe is already inside a prefix (e.g. a game installed via `wi setup.exe`), that prefix is used.
+- `WINEPREFIX=~/Games/wine/<name> winetricks d3dx9 vcrun2008`: installs missing runtimes (DirectX, Visual C++, ...) into a game's prefix.
+- `nix-shell -p wineWow64Packages.stable --run "wine game.exe"`: runs an exe with Wine on a machine without the gaming module.
+- `sudo waydroid init` (once, add `-s GAPPS` for Google Play), then `waydroid session start &`, `waydroid show-full-ui` and `waydroid app install foo.apk`: runs Android apps.
+
 ### Inspecting
 - `nix-tree $(nix build --no-link --print-out-paths .#nixosConfigurations.gesha.config.system.build.toplevel)`: browses gesha's dependency tree interactively, e.g. to find out why something is in the closure.
 - `nix store diff-closures /run/current-system ./result`: after a `nixos-rebuild build`, shows which package versions change compared to the running system.
