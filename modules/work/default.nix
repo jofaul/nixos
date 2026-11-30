@@ -30,6 +30,9 @@ in
       username = "jonathan";
     };
 
+    # give up and use nix-ld, to fix the aapt2 gradle issues
+    programs.nix-ld.enable = true;
+
     environment.systemPackages = with pkgs; [
       keystore-explorer
     ];
