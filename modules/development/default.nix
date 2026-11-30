@@ -8,7 +8,13 @@ let
   cfg = config.jofaul.development;
   # read the Home Manager development.java flag of my user, if HM is set up on this machine
   hmJava = lib.attrByPath [
-    "home-manager" "users" "jonathan" "jofaul" "programs" "development" "java"
+    "home-manager"
+    "users"
+    "jonathan"
+    "jofaul"
+    "programs"
+    "development"
+    "java"
   ] false config;
 in
 {

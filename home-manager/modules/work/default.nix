@@ -24,7 +24,7 @@ in
       ssh.enable = true;
       packages.enable = true;
     };
-    
+
     programs.git.includes = [
       {
         condition = "gitdir:~/source/";

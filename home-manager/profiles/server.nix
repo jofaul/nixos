@@ -16,10 +16,10 @@
     };
 
     home.packages = with pkgs; [
-      gparted 
+      gparted
       obsidian
       zen-browser.packages.${stdenv.hostPlatform.system}.default
     ];
-    
+
   };
 }
