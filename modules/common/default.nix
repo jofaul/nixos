@@ -63,6 +63,7 @@ in
       git
       vim
       wget
+      fd
     ];
   };
 }
