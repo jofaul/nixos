@@ -29,7 +29,7 @@ in
     })
     (lib.mkIf cfg.java {
       home.packages = with pkgs; [
-        jetbrains.idea
+        intellij-idea
       ];
     })
     (lib.mkIf cfg.python {
