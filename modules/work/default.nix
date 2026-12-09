@@ -30,6 +30,8 @@ in
       username = "jonathan";
     };
 
+    jofaul.displaylink.enable = true;
+
     # give up and use nix-ld, to fix the aapt2 gradle issues
     programs.nix-ld.enable = true;
 
