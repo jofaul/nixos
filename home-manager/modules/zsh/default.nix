@@ -80,11 +80,12 @@ in
 
           function fub () {
             cd ~/nixos || return 1
-            if ! git pull; then
-              >&2 echo "git pull failed, aborting update"
-              return 1
-            fi
             nix flake update || return 1
+            ${pkgs.nixos-rebuild}/bin/nixos-rebuild --sudo switch --flake .
+          }
+
+          function b () {
+            cd ~/nixos || return 1
             ${pkgs.nixos-rebuild}/bin/nixos-rebuild --sudo switch --flake .
           }
 
