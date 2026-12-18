@@ -48,6 +48,7 @@ in
         claude-code
         claude-agent-acp
         mistral-vibe
+        wl-clipboard
       ];
     })
   ];
