@@ -249,25 +249,16 @@ case $effort in
   medium) effort_txt="${F_GREEN}$effort" ;;
   high) effort_txt="${F_LBLUE}$effort" ;;
   xhigh)
-    # a highlight slowly sweeping across the word, like Claude Code's shimmer
-    len=${#effort}
-    pos=$((now % (len + 5) - 2))
-    for ((i = 0; i < len; i++)); do
-      d=$((i - pos))
-      ((d < 0)) && d=$((-d))
-      if ((d == 0)); then t=800; elif ((d == 1)); then t=300; else t=0; fi
-      mix "$C_PURPLE" "$C_PURPLE_SH" "$t"
-      effort_txt+="${ESC}[38;2;${MIX}m${effort:i:1}"
-    done
+    # the whole word pulsing to the lighter shade and back over 4 seconds
+    phase=$((now % 4))
+    mix "$C_PURPLE" "$C_PURPLE_SH" $(((phase > 2 ? 4 - phase : phase) * 500))
+    effort_txt="${ESC}[38;2;${MIX}m$effort"
     ;;
   max)
-    # rainbow drifting by half a color per second, blending between neighbours
-    for ((i = 0; i < ${#effort}; i++)); do
-      p2=$((2 * i + now))
-      idx=$(((p2 / 2) % 7))
-      mix "${RAINBOW[idx]}" "${RAINBOW[(idx + 1) % 7]}" $(((p2 % 2) * 500))
-      effort_txt+="${ESC}[38;2;${MIX}m${effort:i:1}"
-    done
+    # the whole word fading through the rainbow by half a color per second
+    idx=$(((now / 2) % 7))
+    mix "${RAINBOW[idx]}" "${RAINBOW[(idx + 1) % 7]}" $(((now % 2) * 500))
+    effort_txt="${ESC}[38;2;${MIX}m$effort"
     ;;
   ?*) effort_txt="$effort" ;;
 esac
@@ -429,7 +420,8 @@ fits() { ((WIDTH + (${#dt_txt} > 0 ? ${#dt_txt} + 1 : 0) <= max)); }
 
 build
 if [[ -n $COLUMNS ]] && ((COLUMNS > 0)); then
-  max=$((COLUMNS - 4))
+  # 4 columns of padding Claude Code adds, plus room for the /buddy, which COLUMNS doesn't account for
+  max=$((COLUMNS - 4 - 15))
   if ! fits; then
     shorten "$dir_path"
     render_dir "$SHORT"

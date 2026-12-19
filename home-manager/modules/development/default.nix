@@ -54,6 +54,7 @@ in
         enable = true;
         # Claude Code writes to settings.json itself, so only merge the declared keys into it
         mutableSettings = true;
+        rulesDir = ./claude-rules;
         settings.statusLine = {
           type = "command";
           command = lib.getExe (
