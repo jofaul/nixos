@@ -32,6 +32,9 @@ in
     # Disable sleep
     systemd.targets.sleep.enable = false;
 
+    # Stop the GDM login screen from suspending when idle.
+    services.displayManager.gdm.autoSuspend = false;
+
     # Wi-Fi power save delays/drops multicast and unicast, which breaks Matter/Thread
     networking.networkmanager.wifi.powersave = false;
   };
