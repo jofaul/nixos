@@ -45,11 +45,38 @@ in
     })
     (lib.mkIf cfg.vibecoding {
       home.packages = with pkgs; [
-        claude-code
         claude-agent-acp
         mistral-vibe
         wl-clipboard
       ];
+
+      programs.claude-code = {
+        enable = true;
+        # Claude Code writes to settings.json itself, so only merge the declared keys into it
+        mutableSettings = true;
+        settings.statusLine = {
+          type = "command";
+          command = lib.getExe (
+            pkgs.writeShellApplication {
+              name = "claude-statusline";
+              runtimeInputs = with pkgs; [
+                curl
+                git
+                jq
+              ];
+              # the script relies on failing tests and unset variables being harmless
+              bashOptions = [ ];
+              # the F_* colors are assigned dynamically from the C_* ones
+              excludeShellChecks = [
+                "SC2034"
+                "SC2153"
+              ];
+              text = builtins.readFile ./claude-statusline.sh;
+            }
+          );
+          refreshInterval = 1;
+        };
+      };
     })
   ];
 }
